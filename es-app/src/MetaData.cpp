@@ -6,25 +6,35 @@
 #include <pugixml.hpp>
 
 MetaDataDecl gameDecls[] = {
-	// key,         type,                   default,            statistic,  name in GuiMetaDataEd,  prompt in GuiMetaDataEd
-	{"name",        MD_STRING,              "",                 false,      "name",                 "enter game name"},
-	{"sortname",    MD_STRING,              "",                 false,      "sortname",             "enter game sort name"},
-	{"desc",        MD_MULTILINE_STRING,    "",                 false,      "description",          "enter description"},
-	{"image",       MD_PATH,                "",                 false,      "image",                "enter path to image"},
-	{"video",       MD_PATH     ,           "",                 false,      "video",                "enter path to video"},
-	{"marquee",     MD_PATH,                "",                 false,      "marquee",              "enter path to marquee"},
-	{"thumbnail",   MD_PATH,                "",                 false,      "thumbnail",            "enter path to thumbnail"},
-	{"rating",      MD_RATING,              "0",                false,      "rating",               "enter rating"},
-	{"releasedate", MD_DATE,                "not-a-date-time",  false,      "release date",         "enter release date"},
-	{"developer",   MD_STRING,              "unknown",          false,      "developer",            "enter game developer"},
-	{"publisher",   MD_STRING,              "unknown",          false,      "publisher",            "enter game publisher"},
-	{"genre",       MD_STRING,              "unknown",          false,      "genre",                "enter game genre"},
-	{"players",     MD_INT,                 "1",                false,      "players",              "enter number of players"},
-	{"favorite",    MD_BOOL,                "false",            false,      "favorite",             "enter favorite off/on"},
-	{"hidden",      MD_BOOL,                "false",            false,      "hidden",               "enter hidden off/on" },
-	{"kidgame",     MD_BOOL,                "false",            false,      "kidgame",              "enter kidgame off/on" },
-	{"playcount",   MD_INT,                 "0",                true,       "play count",           "enter number of times played"},
-	{"lastplayed",  MD_TIME,                "0",                true,       "last played",          "enter last played date"}
+	// key,         		type,                   default,            statistic,  name in GuiMetaDataEd,  prompt in GuiMetaDataEd
+	{"name",        		MD_STRING,              "",                 false,      "name",                 "enter name"},
+	{"sortname",    		MD_STRING,              "",                 false,      "sort name",            "enter sort name"},
+	{"desc",        		MD_MULTILINE_STRING,    "",                 false,      "description",          "enter description"},
+	{"image",       		MD_PATH,                "",                 false,      "image",              	"enter path to image"},
+	{"image1",       		MD_PATH,                "",                 false,      "image 1",              "enter path to image 1"},
+	{"image2",       		MD_PATH,                "",                 false,      "image 2",              "enter path to image 2"},
+	{"video",       		MD_PATH,           		"",                 false,      "video",                "enter path to video"},
+	{"marquee",     		MD_PATH,                "",                 false,      "marquee",           	"enter path to marquee"},
+	{"screenshot",     		MD_PATH,                "",                 false,      "screenshot",           "enter path to screenshot"},
+	{"thumbnail",   		MD_PATH,                "",                 false,      "thumbnail",            "enter path to thumbnail"},
+	{"rating",      		MD_RATING,              "0",         		false,      "rating",               "enter rating"},
+	{"releasedate", 		MD_STRING,              "",		    		false,      "release date",         "enter release date"},
+	{"developer",   		MD_STRING,              "",                 false,      "developer",        	"enter developer"},
+	{"publisher",   		MD_STRING,              "",                 false,      "publisher",            "enter publisher"},
+	{"fullsystem",    		MD_STRING,              "",                 false,      "system",           	"enter system"},
+	{"region",      		MD_STRING,              "",                 false,      "region",               "enter region"},
+	{"controls", 			MD_STRING,              "",                 false,      "controls",          	"enter controls"},
+	{"format", 				MD_STRING,              "",                 false,      "format",          		"enter format"},
+	{"genre",       		MD_STRING,              "",                 false,      "genre",                "enter genre"},
+	{"players",     		MD_STRING,              "",                 false,      "players",              "enter number of players"},
+	{"comment",     		MD_STRING,              "",                 false,      "comment",              "enter comment"},
+	{"firstrelease",    	MD_STRING,              "",                 false,      "first release",   		"enter first release date"},
+	{"firstreleaseshow",    MD_STRING,              "",                 false,      "first release show",  	"enter first release date show"},
+	{"favorite",    		MD_BOOL,                "false",            false,      "favorite",             "enter favorite off/on"},
+	{"hidden",      		MD_BOOL,                "false",            false,      "hidden",               "enter hidden off/on" },
+	{"kidgame",     		MD_BOOL,                "false",            false,      "kidgame",              "enter kidgame off/on" },
+	{"playcount",   		MD_INT,                 "0",                true,       "play count",           "enter number of times played"},
+	{"lastplayed",  		MD_TIME,                "0",                true,       "last played",          "enter last played date"}
 };
 const std::vector<MetaDataDecl> gameMDD(gameDecls, gameDecls + sizeof(gameDecls) / sizeof(gameDecls[0]));
 
@@ -35,19 +45,29 @@ const inline std::string blankDate() {
 }
 
 MetaDataDecl folderDecls[] = {
-	{"name",        MD_STRING,              "",                 false,      "name",                 "enter game name"},
-	{"sortname",    MD_STRING,              "",                 false,      "sortname",             "enter game sort name"},
-	{"desc",        MD_MULTILINE_STRING,    "",                 false,      "description",          "enter description"},
-	{"image",       MD_PATH,                "",                 false,      "image",                "enter path to image"},
-	{"thumbnail",   MD_PATH,                "",                 false,      "thumbnail",            "enter path to thumbnail"},
-	{"video",       MD_PATH,                "",                 false,      "video",                "enter path to video"},
-	{"marquee",     MD_PATH,                "",                 false,      "marquee",              "enter path to marquee"},
-	{"rating",      MD_RATING,              "0",                false,      "rating",               "enter rating"},
-	{"releasedate", MD_DATE,                blankDate(),        true,       "release date",         "enter release date"},
-	{"developer",   MD_STRING,              "",                 false,      "developer",            "enter game developer"},
-	{"publisher",   MD_STRING,              "",                 false,      "publisher",            "enter game publisher"},
-	{"genre",       MD_STRING,              "",                 false,      "genre",                "enter game genre"},
-	{"players",     MD_INT,                 "",                 false,      "players",              "enter number of players"}
+	{"name",        		MD_STRING,              "",                 false,      "name",                 "enter name"},
+	{"sortname",    		MD_STRING,              "",                 false,      "sort name",            "enter sort name"},
+	{"desc",        		MD_MULTILINE_STRING,    "",                 false,      "description",          "enter description"},
+	{"image",       		MD_PATH,                "",                 false,      "image",              	"enter path to image"},
+	{"image1",       		MD_PATH,                "",                 false,      "image 1",              "enter path to image 1"},
+	{"image2",       		MD_PATH,                "",                 false,      "image 2",              "enter path to image 2"},
+	{"thumbnail",   		MD_PATH,                "",                 false,      "thumbnail",            "enter path to thumbnail"},
+	{"video",       		MD_PATH,                "",                 false,      "video",                "enter path to video"},
+	{"marquee",     		MD_PATH,                "",                 false,      "marquee",           	"enter path to marquee"},
+	{"screenshot",     		MD_PATH,                "",                 false,      "screenshot",           "enter path to screenshot"},
+	{"rating",      		MD_RATING,              "0",         		false,      "rating",               "enter rating"},
+	{"releasedate", 		MD_STRING,              "",                 false,      "release date",         "enter release date"},
+	{"developer",   		MD_STRING,              "",                 false,      "developer",        	"enter developer"},
+	{"publisher",   		MD_STRING,              "",                 false,      "publisher",            "enter publisher"},
+	{"fullsystem",			MD_STRING,              "",                 false,      "system",        		"enter system"},
+	{"region",      		MD_STRING,              "",                 false,      "region",               "enter region"},
+	{"controls", 			MD_STRING,              "",                 false,      "controls",          	"enter controls"},
+	{"format", 				MD_STRING,              "",                 false,      "format",          		"enter format"},
+	{"genre",       		MD_STRING,              "",                 false,      "genre",                "enter genre"},
+	{"players",     		MD_STRING,              "",                 false,      "players",              "enter number of players"},
+	{"comment",     		MD_STRING,              "",                 false,      "comment",              "enter comment"},
+	{"firstrelease",     	MD_STRING,              "",                 false,      "first release",        "enter first release date"},
+	{"firstreleaseshow",    MD_STRING,             	"",                 false,      "first release show",    "enter first release date show"}
 };
 const std::vector<MetaDataDecl> folderMDD(folderDecls, folderDecls + sizeof(folderDecls) / sizeof(folderDecls[0]));
 

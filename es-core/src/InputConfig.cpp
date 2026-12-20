@@ -39,7 +39,6 @@ InputType stringToInputType(const std::string& type)
 	return TYPE_COUNT;
 }
 
-
 InputConfig::InputConfig(int deviceId, const std::string& deviceName, const std::string& deviceGUID) : mDeviceId(deviceId), mDeviceName(deviceName), mDeviceGUID(deviceGUID)
 {
 	mVendorId   =  0;

@@ -234,7 +234,6 @@ void ViewController::playViewTransition()
 			mLockInput = false;
 		});
 		updateHelpPrompts(); // update help prompts immediately
-	}
 	} else if (transition_style == "instant"){
 	{
 		// instant

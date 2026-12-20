@@ -201,7 +201,7 @@ std::string DateTimeEditComponent::getDisplayString(DisplayMode mode) const
 		break;
 	case DISP_DATE_TIME:
 		if(mTime.getTime() == Utils::Time::NOT_A_DATE_TIME)
-			return "unknown";
+			return "";
 		fmt = DateTimeComponent::getDateformat() + " %H:%M:%S";
 		break;
 	case DISP_RELATIVE_TO_NOW:

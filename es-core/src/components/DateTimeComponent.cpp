@@ -76,7 +76,7 @@ std::string DateTimeComponent::getDisplayString() const
 	}
 
 	if(mTime.getTime() == Utils::Time::NOT_A_DATE_TIME)
-		return "unknown";
+		return "";
 
 	return Utils::Time::timeToString(mTime.getTime(), mFormat);
 }

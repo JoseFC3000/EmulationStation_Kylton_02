@@ -329,10 +329,10 @@ void VideoGameListView::updateInfoPanel()
 		mVideo->setImageAsync(file->getThumbnailPath());
 		mThumbnail.setImageAsync(file->getThumbnailPath());
 		mMarquee.setImageAsync(file->getMarqueePath());
-		mScreenshot.setImage(file->getScreenshotPath());
+		mScreenshot.setImageAsync(file->getScreenshotPath());
 		mImage.setImageAsync(file->getImagePath());
-		mImage1.setImage(file->getImage1Path());
-		mImage2.setImage(file->getImage2Path());
+		mImage1.setImageAsync(file->getImage1Path());
+		mImage2.setImageAsync(file->getImage2Path());
 
 		mDescription.setText(file->metadata.get("desc"));
 		mDescContainer.reset();

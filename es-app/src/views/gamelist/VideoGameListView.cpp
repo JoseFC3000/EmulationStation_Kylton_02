@@ -149,11 +149,11 @@ VideoGameListView::VideoGameListView(Window* window, FileData* root) :
 	mLblFirstReleaseShow.setText("First Release Date Show: ");
 	addChild(&mLblFirstReleaseShow);
 	addChild(&mFirstReleaseShow);
-	mLblLastPlayed.setText("Last played: ");
+	mLblLastPlayed.setText("Last Played: ");
 	addChild(&mLblLastPlayed);
 	mLastPlayed.setDisplayRelative(true);
 	addChild(&mLastPlayed);
-	mLblPlayCount.setText("Times played: ");
+	mLblPlayCount.setText("Times Played: ");
 	addChild(&mLblPlayCount);
 	addChild(&mPlayCount);
 

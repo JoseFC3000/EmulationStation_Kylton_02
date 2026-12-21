@@ -355,7 +355,6 @@ void SystemView::onCursorChanged(const CursorState& /*state*/)
 		}, 500);
 	}
 
-
 	setAnimation(anim, 0, nullptr, false, 0);
 }
 
